@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Memotest</title>
+  <link rel="stylesheet" href="./style/style.css" />
+
+</head>
+<body>
+<div class="header-flex-container">
+  <span id="limite" class="mensaje-oculto"></span>
+
+  
+  <img src="public/assets/albatitulo.png" alt="Memotest" class="tituloMemotest" >
+  
+ <div id="tablaPuntajes" class="tabla-puntajes mensaje-oculto">
+  <h3>Puntajes</h3>
+  <ul id="listaPuntajes"></ul>
+</div>
+</div>
+
+
+
+
+  <!-- Fondo Interactivo -->
+
+<svg preserveAspectRatio="xMidYMid slice" viewBox="10 10 80 80">
+    <defs>
+        <style>
+            @keyframes rotate {
+					 0% {
+                    transform: rotate(0deg);
+                }
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+            .out-top {
+                animation: rotate 20s linear infinite;
+                transform-origin: 13px 25px;
+            }
+            .in-top {
+                animation: rotate 10s linear infinite;
+                transform-origin: 13px 25px;
+            }
+            .out-bottom {
+                animation: rotate 25s linear infinite;
+                transform-origin: 84px 93px;
+            }
+            .in-bottom {
+                animation: rotate 15s linear infinite;
+                transform-origin: 84px 93px;
+            }
+        </style>
+    </defs>
+    <path fill="#E04E20" class="out-top" d="M37-5C25.1-14.7,5.7-19.1-9.2-10-28.5,1.8-32.7,31.1-19.8,49c15.5,21.5,52.6,22,67.2,2.3C59.4,35,53.7,8.5,37-5Z"/>
+    <path fill="#F4D30D" class="in-top" d="M20.6,4.1C11.6,1.5-1.9,2.5-8,11.2-16.3,23.1-8.2,45.6,7.4,50S42.1,38.9,41,24.5C40.2,14.1,29.4,6.6,20.6,4.1Z"/>
+    <path fill="#489615" class="out-bottom" d="M105.9,48.6c-12.4-8.2-29.3-4.8-39.4.8-23.4,12.8-37.7,51.9-19.1,74.1s63.9,15.3,76-5.6c7.6-13.3,1.8-31.1-2.3-43.8C117.6,63.3,114.7,54.3,105.9,48.6Z"/>
+    <path fill="#00B2E7" class="in-bottom" d="M102,67.1c-9.6-6.1-22-3.1-29.5,2-15.4,10.7-19.6,37.5-7.6,47.8s35.9,3.9,44.5-12.5C115.5,92.6,113.9,74.6,102,67.1Z"/>
+</svg>
+
+  <!-- Menú de Inicio -->
+  <div id="menuInicio">
+    <div id="configActual"></div>
+    <div class="contenedorBotones">
+    <button onclick="mostrarJuego()">Jugar</button>
+    <button onclick="mostrarAjustes()">Ajustes</button>
+    <button onclick="location.href='../menu2.html'">Volver</button>
+    </div>
+  </div>
+
+  <!-- Submenú de Ajustes -->
+  <div id="menuAjustes" class="mensaje-oculto">
+    <h2>Ajustes del juego</h2>
+
+<label>Jugadores:</label><br>
+<div id="selectorJugadores" class="jugador-selector">
+  <button data-jugadores="1" class="jugador-btn rojo seleccionado">1</button>
+  <button data-jugadores="2" class="jugador-btn azul">2</button>
+  <button data-jugadores="3" class="jugador-btn verde">3</button>
+  <button data-jugadores="4" class="jugador-btn amarillo">4</button>
+</div><br>
+
+
+    <label>Tiempo por turno (segundos):
+      <input type="number" id="tiempoTurno" value="60" min="10" max="300">
+    </label><br><br>
+
+    <label>Efectos de sonido:
+      <input type="checkbox" id="sfx" checked>
+    </label><br><br>
+
+    <label>Volumen:
+      <input type="range" id="volumen" min="0" max="1" step="0.1" value="0.5">
+    </label><br><br>
+
+  <div class="contenedorBotones botonesAjustes"">
+    <button onclick="guardarAjustes()">Guardar</button>
+    <button onclick="volverAlMenu()">Volver</button>
+  </div>
+  </div>
+
+  <!-- Info y Juego -->
+  <div id="contenedorJuego" class="mensaje-oculto">
+
+    <div class="info">
+    
+      <div id="turnoActual" class="mensaje-oculto"></div>
+
+      <div class="grid" id="grid"></div>
+
+   
+
+    </div>
+
+    <div id="mensajeFinal" class="mensaje-oculto"></div>
+
+   <!--
+<div class="contenedorBotones">
+      <button onclick="confirmarSalir()">Salir</button>
+</div>
+-->
+
+
+  </div>
+
+  <div id="confirmacionSalir" class="mensaje-oculto confirmacion">
+  <div class="confirmacion-contenido">
+    <p>⚠️ ¿Estás seguro de salir?<br>Se perderá el progreso actual.</p>
+    <div class="botones">
+      <button onclick="salirAlMenu()">Sí</button>
+      <button onclick="cerrarConfirmacionSalir()">No</button>
+    </div>
+  </div>
+</div>
+
+
+  <audio id="sonidoClick" src="./public/sfx/click.mp3"></audio>
+  <audio id="sonidoMatch" src="./public/sfx/match.mp3"></audio>
+  <audio id="sonidoError" src="./public/sfx/error.mp3"></audio>
+
+  <script src="./js/script.js"></script>
+</body>
+
+</html>
